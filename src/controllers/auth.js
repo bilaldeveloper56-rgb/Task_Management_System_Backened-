@@ -56,11 +56,12 @@ export const login = async (req, res) => {
       role: isExistingUser.role,
     });
     const user = await User.findById(isExistingUser._id);
+
     res
       .cookie("token", token, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
+        secure: true,
+        sameSite: "none",
         maxAge: 7 * 24 * 60 * 60 * 1000,
       })
       .status(200)
@@ -173,13 +174,10 @@ export const logout = async (req, res) => {
 //   }
 // };
 
-
-
 export const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
 
-  
     if (!email) {
       return res
         .status(400)
