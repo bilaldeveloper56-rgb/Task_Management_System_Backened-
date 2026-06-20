@@ -16,15 +16,29 @@ connectDB();
 cloudinaryConfig();
 
 const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
-app.use(cors({
-  origin: frontendUrl,
-  credentials: true,
-}));
+app.use(
+  cors({
+    origin: frontendUrl,
+    credentials: true,
+  }),
+);
 
 app.use(express.json());
 app.use(cookie());
 app.use("/api", allRouter);
-
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Project Management API is Running Successfully",
+  });
+});
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "OK",
+    database: "Connected",
+    uptime: process.uptime(),
+  });
+});
 const server = http.createServer(app);
 
 initializeSocket(server);
