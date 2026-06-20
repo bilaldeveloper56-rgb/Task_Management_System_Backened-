@@ -1,4 +1,6 @@
 import express from "express";
+import dotenv from "dotenv";
+dotenv.config();
 import { connectDB } from "./src/config/db.js";
 import allRouter from "./src/app.js";
 import cookie from "cookie-parser";
@@ -13,8 +15,9 @@ const app = express();
 connectDB();
 cloudinaryConfig();
 
+const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: frontendUrl,
   credentials: true,
 }));
 
@@ -27,6 +30,7 @@ const server = http.createServer(app);
 initializeSocket(server);
 initCronJobs();
 
-server.listen(5000, () => {
-  console.log("Server Running");
+const PORT = process.env.PORT || 5000;
+server.listen(PORT, () => {
+  console.log(`Server Running on port ${PORT}`);
 });
